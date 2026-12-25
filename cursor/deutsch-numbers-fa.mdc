@@ -1,0 +1,31 @@
+---
+description: German number words for Persian speakers — unit before ten (einundzwanzig), one word under a million, sechzehn/siebzehn/dreißig exceptions, ordinals erste/dritte. Run the bundled checker instead of building number words from memory.
+globs: ["**/*.md", "**/*.txt", "**/*.html", "**/*.json"]
+alwaysApply: false
+---
+
+# German numbers (Persian-speaking learners)
+
+When writing, tutoring or reviewing German numbers for a Persian speaker:
+
+- German says the unit before the ten: 21 is `einundzwanzig`, the opposite
+  of Persian «بیست و یک». Never write `zwanzigundeins` or `einsundzwanzig`
+  (eins shortens to ein inside compounds).
+- Every number under a million is ONE word: `einundzwanzig`,
+  `zweihundert`, `eintausendeinhundert` — never `ein und zwanzig`.
+  Million/Milliarde are nouns: `eine Million`, `zwei Millionen`.
+- Exceptions: `sechzehn/sechzig`, `siebzehn/siebzig`, `dreißig`
+  (not dreizig; dreissig is Swiss), whole words `elf`, `zwölf`, `zwanzig`.
+- Ordinals: 2–19 take -te (`dreizehnte`), 20+ take -ste (`zwanzigste`);
+  irregular `erste`, `dritte`, `achte`. The tool returns stems; endings
+  for case/gender go on top (`am ersten Mai`).
+- Do not build or parse number words from memory — run the tool from the
+  deutsch-numbers-fa repo:
+  `python3 skills/deutsch-numbers-fa/scripts/deutsch_numbers_fa.py say 47`,
+  `parse siebenundvierzig`, `ordinal 21`, `breakdown 47` (Persian
+  explanation), `year 1998`, `price 29,99`,
+  `check --file <file>` / `fix --file <file>` for learner text.
+- A digit/word mismatch like `47 (siebenunddreißig)` is reported, never
+  silently rewritten: ask which side is the real value.
+- Explain in Persian and name the reversal; put the German word on its
+  own line in chat replies, not buried mid-sentence.
